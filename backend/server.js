@@ -16,8 +16,7 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
-app.use('/api/auth', authRoutes);
-// Session
+
 
 app.use(session({
   secret: process.env.SESSION_SECRET,
@@ -32,10 +31,14 @@ app.use(session({
     sameSite: 'lax'
   }
 }));
-
 // Passport
 app.use(passport.initialize());
 app.use(passport.session());
+
+app.use('/api/auth', authRoutes);
+// Session
+
+
 
 // Routes
 app.use('/auth', require('./routes/auth'));
@@ -45,6 +48,7 @@ app.use('/api/health', require('./routes/health'));
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log('✅ MongoDB connected');
-    app.listen(5000, () => console.log('🚀 Server running on http://localhost:5000'));
+    const PORT = 5001;
+    app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
   })
   .catch(err => console.error('MongoDB error:', err));

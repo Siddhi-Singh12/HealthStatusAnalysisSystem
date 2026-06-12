@@ -11,7 +11,7 @@ function Signup() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    await axios.post("http://localhost:5000/auth/signup", form, {
+    await axios.post("http://localhost:5001/auth/signup", form, {
       withCredentials: true
     });
 

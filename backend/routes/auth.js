@@ -72,13 +72,21 @@ router.get('/google/callback',
   }
 );
 
-// ─── GET CURRENT USER ─────────────────────────────────────────────────────────
+// // ─── GET CURRENT USER ─────────────────────────────────────────────────────────
+// router.get('/me', (req, res) => {
+//   if (req.isAuthenticated()) {
+//     res.json({ user: req.user });
+//   } else {
+//     res.status(401).json({ user: null });
+//   }
+// });
+
 router.get('/me', (req, res) => {
-  if (req.isAuthenticated()) {
-    res.json({ user: req.user });
-  } else {
-    res.status(401).json({ user: null });
-  }
+  res.json({
+    hasUser: !!req.user,
+    user: req.user || null,
+    hasIsAuthenticated: typeof req.isAuthenticated
+  });
 });
 
 // ─── LOGOUT ───────────────────────────────────────────────────────────────────

@@ -31,7 +31,7 @@ function Login() {
     setLoading(true);
     try {
       const endpoint = isSignUp ? '/auth/signup' : '/auth/login';
-      await axios.post(`http://localhost:5000${endpoint}`, {
+      await axios.post(`http://localhost:5001${endpoint}`, {
         name:     formData.name,
         email:    formData.email,
         password: formData.password,
@@ -46,7 +46,7 @@ function Login() {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = 'http://localhost:5000/auth/google';
+    window.location.href = 'http://localhost:5001/auth/google';
   };
 
   return (

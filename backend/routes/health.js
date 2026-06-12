@@ -117,7 +117,7 @@ router.post('/submit', isAuth, async (req, res) => {
       points:        rewards.totalPoints,
       level:         rewards.newLevel,
       badges:        allBadges,
-      lastRiskLevel: riskResult.riskLevel   // next time compare karne ke liye
+      lastRiskLevel: riskLevel   // next time compare karne ke liye
     });
 
     // Response mein rewards bhi bhejo
